@@ -746,3 +746,23 @@ html body.wp .veil.vtop .pal2{color:#F4F1EC!important}
 html body .veil.vtop .pal2 :is(button,a,b,span,input){color:inherit}
 html body .veil.vtop .pal2 .meta,html body .veil.vtop .pal2 small{color:color-mix(in srgb,currentColor 55%,transparent)!important}
 html body .veil.vtop .pal2 [aria-selected=true],html body .veil.vtop .pal2 .on{background:color-mix(in srgb,currentColor 9%,transparent)!important}
+/* Focus room: always calm and dark, in every mode; one label style, one field style */
+html body .focusr{color:#F4F1EC}
+html body .focusr .fc .k,html body .focusr .fc .meta{color:rgba(244,241,236,.62)!important}
+html body .focusr .track{background:rgba(255,255,255,.16)!important;height:6px;border-radius:3px}
+html body .focusr .btn.quiet{background:rgba(255,255,255,.1)!important;color:#F4F1EC!important;border:1px solid rgba(255,255,255,.12)!important}
+html body .focusr .btn.glassb{background:rgba(255,255,255,.1)!important;color:#F4F1EC!important;border:1px solid rgba(255,255,255,.12)!important}
+html body .focusr .fside{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:24px!important;padding:20px!important;display:flex;flex-direction:column;gap:18px;color:#F4F1EC}
+html body .focusr .fside label.f,html body .focusr .fside .f>span{font-size:12px!important;font-weight:600!important;letter-spacing:.07em;text-transform:uppercase;color:rgba(244,241,236,.6)!important;display:flex;flex-direction:column;gap:8px}
+html body .focusr .fside .f{display:flex;flex-direction:column;gap:10px}
+html:root:root body .focusr .fside :is(input.in,select.in){background-color:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.12)!important;color:#F4F1EC!important;text-transform:none;letter-spacing:0;font-weight:500}
+html body .focusr .in::placeholder{color:rgba(244,241,236,.42)!important}
+html body .focusr select.in option{color:#141414}
+html body .focusr .chips{display:flex;flex-wrap:wrap;gap:8px}
+html body .focusr .chip{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);color:#F4F1EC}
+html body .focusr input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:4px 0 0}
+html body .focusr input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+html body .focusr input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+html body .focusr input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--hl);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+html body .focusr input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--hl)}
+html body .focusr .fside .meta{color:rgba(244,241,236,.55)!important;font-size:13px;margin:0}
