@@ -1,0 +1,6 @@
+src/out-*/
+src/home.html
+src/home-overlay.js
+dist/
+node_modules/
+.DS_Store
