@@ -35,8 +35,9 @@ head = '''<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* Home-screen app: the page starts under the iPhone status bar, so keep everything below it */
 :root{padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:rgba(14,16,17,.78);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);pointer-events:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);pointer-events:none}
 body.rfull::before{display:none}
+body.wp::before{background:rgba(14,16,17,.6)}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 html{overscroll-behavior:none}
 </style>

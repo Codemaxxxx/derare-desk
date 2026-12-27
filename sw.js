@@ -2,7 +2,7 @@
    - keeps the app working offline (app files, fonts, pdf.js)
    - serves your private files: requests to _blob/<id> are fetched from Supabase Storage
      with your login token, then kept on this device */
-const VERSION = 'desk-v1';
+const VERSION = 'desk-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'vendor/supabase.js', 'wp/flower.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 // Built-in pictures that the app refers to by an id
 const BUILTIN = { '70ac820053dceaaa3b8f20ae004172ff': 'wp/flower.jpg', 'da2e011acf69f2c57a38d75a519e95c9': 'wp/flower.jpg' };
@@ -65,7 +65,7 @@ self.addEventListener('fetch', e => {
   if (/supabase\.co$/.test(u.hostname)) return;
   // App files: network first, so updates show at once; the saved copy when offline
   if (u.origin === location.origin) {
-    e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(VERSION).then(s => s.put(req, c)); } return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(VERSION).then(s => s.put(req, c)); } return r; })
       .catch(async () => (await caches.match(req)) || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())));
     return;
   }

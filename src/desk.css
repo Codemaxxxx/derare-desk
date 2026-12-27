@@ -733,3 +733,10 @@ html body .in:focus,html body .in:focus-visible{outline:none;border-color:var(--
 html body .sheet form,html body .sheet label.f{min-width:0}
 
 html body.wp .veil .sheet{background:rgba(20,22,24,.94)!important}
+/* sheets and fields without the photo: solid page colour, fields a soft step darker (or lighter in dark mode) */
+html body:not(.wp) .veil .sheet{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -10px 40px rgba(0,0,0,.18)!important}
+html body:not(.wp) input.in,html body:not(.wp) select.in,html body:not(.wp) textarea.in{background-color:color-mix(in srgb,var(--ink) 6%,var(--bg))!important;border-color:color-mix(in srgb,var(--ink) 12%,transparent)!important;color:var(--ink)!important}
+html body:not(.wp) .in::placeholder{color:color-mix(in srgb,var(--ink) 45%,transparent)}
+html body:not(.wp) .veil{background:rgba(10,12,13,.35)}
+:root[data-theme=light] body:not(.wp) :is(input.in,select.in,textarea.in){background-color:color-mix(in srgb,var(--bg) 35%,#fff)!important}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) body:not(.wp) :is(input.in,select.in,textarea.in){background-color:color-mix(in srgb,var(--bg) 35%,#fff)!important}}
