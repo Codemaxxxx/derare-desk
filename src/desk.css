@@ -350,7 +350,7 @@ a.row:hover{background:color-mix(in srgb,var(--sunk) 60%,transparent)}
 /* sheets, palette */
 .sheet h2{font-weight:500}
 .sheet.wide{max-width:640px}
-.veil.top{align-items:flex-start;padding-top:12vh;z-index:60}
+.veil.vtop{align-items:flex-start;padding-top:12vh;z-index:60}
 .pal2{width:min(560px,calc(100vw - 32px));background:var(--tile);padding:8px;display:flex;flex-direction:column;gap:6px;max-height:70vh;margin:0 auto}
 .pin{display:flex;align-items:center;gap:10px;padding:0 12px;height:48px;border-bottom:1px solid var(--line)}
 .pin svg{width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.6}
@@ -721,3 +721,4 @@ html body #nav a[aria-current=page]::before,html body .track i{background:var(--
 html body #nav a[aria-current=page]{background:color-mix(in srgb,var(--hl) 18%,transparent)!important}
 html body .sst b,html body .qacts button span{color:inherit}
 html body .pal button[data-pal=beige]{background:#E9DFD0}
+body .veil.vtop .pal2{background:rgba(22,24,26,.9)!important;-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}

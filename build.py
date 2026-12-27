@@ -16,6 +16,8 @@ def must(old, new, s, count=1):
     assert s.count(old) == count, (s.count(old), old[:60]); return s.replace(old, new)
 h = html
 h = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\s*', '', h)
+# No zooming in or out: the app is laid out for the screen, and iOS would zoom into small text fields
+h = must('content="width=device-width, initial-scale=1, viewport-fit=cover"', 'content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"', h)
 h = re.sub(r'<script type="application/json" id="claude-artifacts-manifest">.*?</script>\s*', '', h, flags=re.S)
 # Files: served by the service worker from storage, relative to the app's folder
 h = must("('/_blob/'+r.id)", "('_blob/'+r.id)", h)
@@ -35,6 +37,8 @@ head = '''<link rel="manifest" href="manifest.webmanifest">
 :root{padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:rgba(14,16,17,.78);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);pointer-events:none}
 body.rfull::before{display:none}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+html{overscroll-behavior:none}
 </style>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
