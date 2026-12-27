@@ -1155,6 +1155,12 @@ html body:not(.wp) .in::placeholder{color:color-mix(in srgb,var(--ink) 45%,trans
 html body:not(.wp) .veil{background:rgba(10,12,13,.35)}
 :root[data-theme=light] body:not(.wp) :is(input.in,select.in,textarea.in){background-color:color-mix(in srgb,var(--bg) 35%,#fff)!important}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) body:not(.wp) :is(input.in,select.in,textarea.in){background-color:color-mix(in srgb,var(--bg) 35%,#fff)!important}}
+/* search panel follows the theme: solid page colour, readable text */
+html body:not(.wp) .veil.vtop .pal2{background:var(--bg)!important;color:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 20px 60px rgba(0,0,0,.25)!important}
+html body.wp .veil.vtop .pal2{color:#F4F1EC!important}
+html body .veil.vtop .pal2 :is(button,a,b,span,input){color:inherit}
+html body .veil.vtop .pal2 .meta,html body .veil.vtop .pal2 small{color:color-mix(in srgb,currentColor 55%,transparent)!important}
+html body .veil.vtop .pal2 [aria-selected=true],html body .veil.vtop .pal2 .on{background:color-mix(in srgb,currentColor 9%,transparent)!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121516">
@@ -1165,11 +1171,9 @@ html body:not(.wp) .veil{background:rgba(10,12,13,.35)}
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <style>
-/* Home-screen app: the page starts under the iPhone status bar, so keep everything below it */
-:root{padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);pointer-events:none}
-body.rfull::before{display:none}
-body.wp::before{background:rgba(14,16,17,.6)}
+/* Home-screen app: the page starts under the iPhone status bar. The top bar reaches up behind it, so it is one bar */
+.top{top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+@media (min-width:901px){.top{padding-top:calc(env(safe-area-inset-top,0px) + 18px)!important}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 html{overscroll-behavior:none}
 </style>

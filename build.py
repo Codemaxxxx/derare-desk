@@ -33,11 +33,9 @@ head = '''<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <style>
-/* Home-screen app: the page starts under the iPhone status bar, so keep everything below it */
-:root{padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);pointer-events:none}
-body.rfull::before{display:none}
-body.wp::before{background:rgba(14,16,17,.6)}
+/* Home-screen app: the page starts under the iPhone status bar. The top bar reaches up behind it, so it is one bar */
+.top{top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+@media (min-width:901px){.top{padding-top:calc(env(safe-area-inset-top,0px) + 18px)!important}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 html{overscroll-behavior:none}
 </style>

@@ -740,3 +740,9 @@ html body:not(.wp) .in::placeholder{color:color-mix(in srgb,var(--ink) 45%,trans
 html body:not(.wp) .veil{background:rgba(10,12,13,.35)}
 :root[data-theme=light] body:not(.wp) :is(input.in,select.in,textarea.in){background-color:color-mix(in srgb,var(--bg) 35%,#fff)!important}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) body:not(.wp) :is(input.in,select.in,textarea.in){background-color:color-mix(in srgb,var(--bg) 35%,#fff)!important}}
+/* search panel follows the theme: solid page colour, readable text */
+html body:not(.wp) .veil.vtop .pal2{background:var(--bg)!important;color:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 20px 60px rgba(0,0,0,.25)!important}
+html body.wp .veil.vtop .pal2{color:#F4F1EC!important}
+html body .veil.vtop .pal2 :is(button,a,b,span,input){color:inherit}
+html body .veil.vtop .pal2 .meta,html body .veil.vtop .pal2 small{color:color-mix(in srgb,currentColor 55%,transparent)!important}
+html body .veil.vtop .pal2 [aria-selected=true],html body .veil.vtop .pal2 .on{background:color-mix(in srgb,currentColor 9%,transparent)!important}
