@@ -708,3 +708,16 @@ body.rfull .reader .rpage{background:#fff;padding:env(safe-area-inset-top,0px) 0
 body.rfull .reader.pgdark .rpage{background:#1A1A1A}
 body.rfull.rhide .reader .rpage{padding-bottom:env(safe-area-inset-bottom,0px)}
 body.rfull .rfx{background:rgba(22,24,26,.6)}
+/* Accent = the colour of everything you tap and everything that is selected, in every mode */
+:root{--hl:#7FB3BC;--hlInk:#10252B}
+:root[data-pal=beige]{--hl:#E9DFD0;--hlInk:#1B1B1D}
+:root[data-pal=amber]{--hl:#D99A76;--hlInk:#2A160B}
+:root[data-pal=emerald]{--hl:#9CC4A9;--hlInk:#12261A}
+:root[data-pal=graphite]{--hl:#F4F1EC;--hlInk:#16181A}
+html body .btn:not(.quiet):not(.ghost2):not(.glassb),html body .sumcard .btn.inv,html body .focuscard .btn.inv,html body .cb.dark,html body #nav .snew,
+html body .chip[aria-pressed=true],html body .seg [aria-pressed=true],html body .seg [aria-selected=true],html body .fring.on,html body .pav,html body #meBtn[aria-current=page]{background:var(--hl)!important;color:var(--hlInk)!important;border-color:var(--hl)!important}
+html body .dock a[aria-current]{background:var(--hl)!important;color:var(--hlInk)!important}
+html body #nav a[aria-current=page]::before,html body .track i{background:var(--hl)!important}
+html body #nav a[aria-current=page]{background:color-mix(in srgb,var(--hl) 18%,transparent)!important}
+html body .sst b,html body .qacts button span{color:inherit}
+html body .pal button[data-pal=beige]{background:#E9DFD0}

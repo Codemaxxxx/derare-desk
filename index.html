@@ -1123,6 +1123,19 @@ body.rfull .reader .rpage{background:#fff;padding:env(safe-area-inset-top,0px) 0
 body.rfull .reader.pgdark .rpage{background:#1A1A1A}
 body.rfull.rhide .reader .rpage{padding-bottom:env(safe-area-inset-bottom,0px)}
 body.rfull .rfx{background:rgba(22,24,26,.6)}
+/* Accent = the colour of everything you tap and everything that is selected, in every mode */
+:root{--hl:#7FB3BC;--hlInk:#10252B}
+:root[data-pal=beige]{--hl:#E9DFD0;--hlInk:#1B1B1D}
+:root[data-pal=amber]{--hl:#D99A76;--hlInk:#2A160B}
+:root[data-pal=emerald]{--hl:#9CC4A9;--hlInk:#12261A}
+:root[data-pal=graphite]{--hl:#F4F1EC;--hlInk:#16181A}
+html body .btn:not(.quiet):not(.ghost2):not(.glassb),html body .sumcard .btn.inv,html body .focuscard .btn.inv,html body .cb.dark,html body #nav .snew,
+html body .chip[aria-pressed=true],html body .seg [aria-pressed=true],html body .seg [aria-selected=true],html body .fring.on,html body .pav,html body #meBtn[aria-current=page]{background:var(--hl)!important;color:var(--hlInk)!important;border-color:var(--hl)!important}
+html body .dock a[aria-current]{background:var(--hl)!important;color:var(--hlInk)!important}
+html body #nav a[aria-current=page]::before,html body .track i{background:var(--hl)!important}
+html body #nav a[aria-current=page]{background:color-mix(in srgb,var(--hl) 18%,transparent)!important}
+html body .sst b,html body .qacts button span{color:inherit}
+html body .pal button[data-pal=beige]{background:#E9DFD0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121516">
@@ -2510,7 +2523,7 @@ function vSettings(){const th=LSG('rd-theme'),pal=document.documentElement.datas
  return `<div class="settings"><h1 class="serif">Settings</h1>
  <div class="profile"><span class="pav">CM</span><span class="rt"><b>Chidera Martins</b><small>Derare Studio · Berlin</small></span></div>
  <div class="sgroup"><span class="sk2">Look</span><div class="srow"><span class="sic c-blue">${ic(isDark()?'moon':'sun')}</span><span class="rt"><b>Appearance</b></span><div class="seg" role="group" aria-label="Appearance">${[['light','Light'],['dark','Dark'],[null,'System']].map(([k,l])=>`<button data-h="theme" data-v="${k||''}" aria-pressed="${(th||null)===k}">${l}</button>`).join('')}</div></div>
- <div class="srow"><span class="sic c-peach">${ic('shelf')}</span><span class="rt"><b>Accent</b></span><div class="pal" role="group" aria-label="Accent colour">${[['violet','#4E8590','Teal'],['amber','#A86C4B','Clay'],['emerald','#5F8A6F','Sage'],['graphite','#2C4650','Ink']].map(([k,c,n])=>`<button data-pal="${k}" style="--sw:${c}" aria-label="${n}" aria-pressed="${pal===k}"></button>`).join('')}</div><span class="sval">${{violet:'Teal',amber:'Clay',emerald:'Sage',graphite:'Ink'}[pal]||'Teal'}</span></div>
+ <div class="srow"><span class="sic c-peach">${ic('shelf')}</span><span class="rt"><b>Accent</b></span><div class="pal" role="group" aria-label="Accent colour">${[['beige','#E9DFD0','Beige'],['violet','#7FB3BC','Teal'],['amber','#D99A76','Clay'],['emerald','#9CC4A9','Sage'],['graphite','#F4F1EC','White']].map(([k,c,n])=>`<button data-pal="${k}" style="--sw:${c}" aria-label="${n}" aria-pressed="${pal===k}"></button>`).join('')}</div><span class="sval">${{beige:'Beige',violet:'Teal',amber:'Clay',emerald:'Sage',graphite:'White'}[pal]||'Teal'}</span></div>
 </div>
  <div class="sgroup"><span class="sk2">For you</span>${rw('cedit','calendar','pink','Countdowns',pl((HS().countdowns||[]).length,'date'))}${rw('goal','library','mint','Reading goal',(HS().readGoal||12)+' books')}</div>
  <div class="sgroup"><span class="sk2">Tools</span>${rw('#focus','focus','blue','Focus','25 min')}${rw('#live','live','peach','Live previews',DESK?.fs?(LV.on?'Connected':'Not connected'):'Windows app')}${rw('#folders','folders','yellow','Folders',pl(all('folder').length,'folder'))}</div>
